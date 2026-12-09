@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Artist of Oceania - Wikipedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Authentic Wikipedia Typography & Classic Vector Aesthetics */
+        :root {
+            --wiki-bg: #ffffff;
+            --wiki-page-bg: #f6f6f6;
+            --wiki-border: #a7d7f9;
+            --wiki-border-subtle: #eaecf0;
+            --wiki-link: #0645ad;
+            --wiki-link-hover: #0b0080;
+            --wiki-link-visited: #0b0080;
+            --wiki-text: #202122;
+            --wiki-muted: #54595d;
+            --wiki-infobox-bg: #f8f9fa;
+            --wiki-infobox-border: #a2a9b1;
+            --minitrue-red: #b91c1c;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+            background-color: var(--wiki-page-bg);
+            color: var(--wiki-text);
+            line-height: 1.6;
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wiki-serif {
+            font-family: "Linux Libertine", "Georgia", "Times", "Times New Roman", serif;
+        }
+
+        .wiki-link {
+            color: var(--wiki-link);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .wiki-link:hover {
+            text-decoration: underline;
+            color: var(--wiki-link-hover);
+        }
+
+        /* Vector Tab Gradients */
+        .vector-tab {
+            background-image: linear-gradient(to bottom, #ffffff 0%, #f6f6f6 100%);
+            border-left: 1px solid var(--wiki-border);
+            border-right: 1px solid var(--wiki-border);
+            border-bottom: 1px solid var(--wiki-border);
+        }
+
+        .vector-tab.active {
+            background: #ffffff;
+            border-bottom: 1px solid #ffffff;
+            color: var(--wiki-text);
+            font-weight: 500;
+        }
+
+        /* Sidebar Menu Styling */
+        .portal-header {
+            background-image: linear-gradient(to right, transparent 0%, #c8ccd1 35%, #c8ccd1 65%, transparent 100%);
+            background-position: bottom;
+            background-repeat: no-repeat;
+            background-size: 100% 1px;
+        }
+
+        /* Infobox Styling */
+        .infobox {
+            border: 1px solid var(--wiki-infobox-border);
+            background-color: var(--wiki-infobox-bg);
+            color: var(--wiki-text);
+            font-size: 88%;
+            line-height: 1.5em;
+        }
+
+        /* Search Highlight */
+        mark.wiki-highlight {
+            background-color: #fef08a;
+            color: #000;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        /* Minitrue Rectification Effect */
+        @keyframes stampSlam {
+            0% {
+                transform: scale(2.4) rotate(-14deg);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(0.95) rotate(-7deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(-8deg);
+                opacity: 0.92;
+            }
+        }
+
+        .minitrue-stamp {
+            animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            border: 3px double #b91c1c;
+            color: #b91c1c;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 2px 10px rgba(185, 28, 28, 0.18);
+        }
+
+        .rectified-flash {
+            background-color: #fee2e2;
+            border-bottom: 1px dashed #b91c1c;
+            transition: background-color 1.2s ease;
+        }
+
+        /* Tooltip Animation */
+        .wiki-tooltip {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.25);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        /* Custom Scrollbar for Wikitext Editor */
+        .wikitext-area {
+            font-family: "Menlo", "Consolas", "Monaco", monospace;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-100">
+
+    <!-- Top Personal / User Bar (Classic Vector Header) -->
+    <header class="w-full bg-[#f6f6f6] text-[12px] text-[#54595d]">
+        <div class="flex flex-wrap items-center justify-between px-3 py-1.5 border-b border-transparent">
+            <!-- Mobile Menu Button -->
+            <div class="flex items-center gap-2 lg:hidden">
+                <button id="mobile-menu-btn" type="button" class="p-1.5 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-50" aria-label="Toggle Navigation">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <span class="wiki-serif font-bold text-base text-gray-900">WIKIPEDIA</span>
+            </div>
+
+            <!-- Right User Links -->
+            <div class="ml-auto flex flex-wrap items-center gap-3 sm:gap-4">
+                <span class="flex items-center gap-1 text-gray-600">
+                    <svg class="w-3.5 h-3.5 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                    </svg>
+                    <span id="citizen-status">Not logged in</span>
+                </span>
+                <button type="button" onclick="switchTab('talk')" class="wiki-link bg-transparent border-0 p-0">Talk</button>
+                <button type="button" onclick="showNotice('Contributions log restricted under Minitrue Directive 1984-B.')" class="wiki-link bg-transparent border-0 p-0">Contributions</button>
+                <button type="button" onclick="showNotice('Account registration requires Inner Party clearance.')" class="wiki-link bg-transparent border-0 p-0">Create account</button>
+                <button type="button" onclick="toggleCitizenLogin()" id="login-link" class="wiki-link bg-transparent border-0 p-0">Log in</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout Wrapper -->
+    <div class="flex min-h-screen">
+
+        <!-- Left Navigation Sidebar -->
+        <aside id="wiki-sidebar" class="hidden lg:block w-[176px] shrink-0 bg-[#f6f6f6] px-3 pt-1 pb-10 select-none">
+            <!-- Wikipedia Globe Emblem -->
+            <div class="flex flex-col items-center text-center mb-4 pt-1">
+                <a href="#top" class="group flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-gray-100 via-gray-200 to-gray-300 border border-gray-300 shadow-inner flex items-center justify-center relative overflow-hidden mb-1.5">
+                        <svg viewBox="0 0 100 100" class="w-20 h-20 text-gray-700 opacity-90">
+                            <circle cx="50" cy="50" r="42" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                            <ellipse cx="50" cy="50" rx="22" ry="42" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+                            <ellipse cx="50" cy="50" rx="42" ry="18" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+                            <line x1="8" y1="50" x2="92" y2="50" stroke="#6b7280" stroke-width="1.2"/>
+                            <line x1="50" y1="8" x2="50" y2="92" stroke="#6b7280" stroke-width="1.2"/>
+                            <text x="27" y="42" font-family="serif" font-size="13" fill="#374151" font-weight="bold">W</text>
+                            <text x="56" y="40" font-family="serif" font-size="12" fill="#374151">Ω</text>
+                            <text x="30" y="68" font-family="serif" font-size="12" fill="#374151">維</text>
+                            <text x="57" y="67" font-family="serif" font-size="12" fill="#374151">Д</text>
+                            <path d="M62 12 L84 24 L74 36 L55 24 Z" fill="#f6f6f6"/>
+                        </svg>
+                    </div>
+                    <span class="wiki-serif text-[17px] tracking-widest text-gray-900 font-normal leading-tight">WIKIPEDIA</span>
+                    <span class="text-[10.5px] text-gray-600 tracking-tight">The Free Encyclopedia</span>
+                </a>
+            </div>
+
+            <!-- Back to Main Archive Portal Link -->
+            <div class="mb-4">
+                <a href="index.html" class="block w-full text-center px-2 py-1.5 rounded-xs border border-[#a2a9b1] bg-white hover:bg-gray-100 text-[#202122] font-medium text-[11px] transition">
+                    ← Cultural Archive
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="space-y-4 text-[12px]">
+                <div>
+                    <ul class="space-y-1 pl-1">
+                        <li><button type="button" onclick="switchTab('read')" class="wiki-link bg-transparent border-0 p-0">Main page</button></li>
+                        <li><button type="button" onclick="scrollToId('toc')" class="wiki-link bg-transparent border-0 p-0">Contents</button></li>
+                        <li><button type="button" onclick="scrollToId('Notable_campaigns_and_works')" class="wiki-link bg-transparent border-0 p-0">Featured content</button></li>
+                        <li><button type="button" onclick="toggleMinitrueMode()" class="wiki-link bg-transparent border-0 p-0">Current events</button></li>
+                        <li><button type="button" onclick="jumpRandomSection()" class="wiki-link bg-transparent border-0 p-0">Random article</button></li>
+                    </ul>
+                </div>
+
+                <!-- Minitrue Special Controls Portal -->
+                <div class="pt-1">
+                    <div class="portal-header pb-1 mb-1.5 text-[#54595d] text-[11px] font-normal flex items-center justify-between cursor-pointer" onclick="toggleSidebarGroup('minitrue-tools')">
+                        <span>Minitrue Oversight</span>
+                        <span class="text-[10px]">▾</span>
+                    </div>
+                    <div id="minitrue-tools" class="pl-1 space-y-2">
+                        <button id="minitrue-toggle-btn" type="button" onclick="toggleMinitrueMode()" class="w-full text-left px-2 py-1.5 rounded border border-red-300 bg-red-50 hover:bg-red-100 text-red-900 font-medium text-[11px] transition flex items-center justify-between shadow-xs cursor-pointer">
+                            <span>Rectify Article</span>
+                            <span id="minitrue-badge" class="px-1 py-0.2 text-[9px] rounded bg-gray-200 text-gray-700 font-bold">OFF</span>
+                        </button>
+                        <p class="text-[10.5px] text-gray-500 leading-snug">
+                            Toggle Ministry of Truth archival revisionism in real time.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interaction Portal -->
+                <div>
+                    <div class="portal-header pb-1 mb-1.5 text-[#54595d] text-[11px] font-normal flex items-center justify-between cursor-pointer" onclick="toggleSidebarGroup('interaction-links')">
+                        <span>Interaction</span>
+                        <span class="text-[10px]">▾</span>
+                    </div>
+                    <ul id="interaction-links" class="space-y-1 pl-1">
+                        <li><button type="button" onclick="showNotice('Newspeak Dictionary (11th Edition) is currently undergoing compilation.')" class="wiki-link bg-transparent border-0 p-0">Help</button></li>
+                        <li><button type="button" onclick="scrollToId('Role_and_function_under_Ingsoc')" class="wiki-link bg-transparent border-0 p-0">About Wikipedia</button></li>
+                        <li><button type="button" onclick="scrollToId('Organization_within_the_Ministry_of_Truth')" class="wiki-link bg-transparent border-0 p-0">Community portal</button></li>
+                        <li><button type="button" onclick="switchTab('history')" class="wiki-link bg-transparent border-0 p-0">Recent changes</button></li>
+                    </ul>
+                </div>
+
+                <!-- Tools Portal -->
+                <div>
+                    <div class="portal-header pb-1 mb-1.5 text-[#54595d] text-[11px] font-normal flex items-center justify-between cursor-pointer" onclick="toggleSidebarGroup('tools-links')">
+                        <span>Tools</span>
+                        <span class="text-[10px]">▾</span>
+                    </div>
+                    <ul id="tools-links" class="space-y-1 pl-1">
+                        <li><button type="button" onclick="scrollToId('See_also')" class="wiki-link bg-transparent border-0 p-0">What links here</button></li>
+                        <li><button type="button" onclick="copyCitation()" class="wiki-link bg-transparent border-0 p-0">Cite this page</button></li>
+                        <li><button type="button" onclick="window.print()" class="wiki-link bg-transparent border-0 p-0">Printable version</button></li>
+                    </ul>
+                </div>
+
+                <!-- Languages Portal -->
+                <div>
+                    <div class="portal-header pb-1 mb-1.5 text-[#54595d] text-[11px] font-normal flex items-center justify-between cursor-pointer" onclick="toggleSidebarGroup('lang-links')">
+                        <span>Languages</span>
+                        <span class="text-[10px]">▾</span>
+                    </div>
+                    <ul id="lang-links" class="space-y-1 pl-1">
+                        <li><button type="button" onclick="toggleNewspeakGloss()" class="wiki-link font-medium bg-transparent border-0 p-0">Newspeak (11th ed.)</button></li>
+                        <li><button type="button" onclick="showNotice('Oldspeak texts are scheduled for complete obsolescence by 2050.')" class="wiki-link bg-transparent border-0 p-0">Oldspeak</button></li>
+                        <li><span class="text-gray-400 italic text-[11px]">Eurasian (Proscribed)</span></li>
+                        <li><span class="text-gray-400 italic text-[11px]">Eastasian (Proscribed)</span></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Right Main Content Column -->
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <!-- Vector Tab Bar & Search Row -->
+            <div class="flex flex-wrap items-end justify-between border-b border-[#a7d7f9] bg-[#f6f6f6] px-3 sm:px-6 pt-1 gap-2">
+                <!-- Left Namespace Tabs (Article / Talk) -->
+                <div class="flex items-end -mb-[1px] text-[13px]">
+                    <button type="button" id="tab-article" onclick="switchTab('read')" class="vector-tab active px-3 py-1.5 rounded-t-xs cursor-pointer">
+                        Article
+                    </button>
+                    <button type="button" id="tab-talk" onclick="switchTab('talk')" class="vector-tab px-3 py-1.5 rounded-t-xs cursor-pointer text-[#0645ad] hover:underline">
+                        Talk
+                    </button>
+                </div>
+
+                <!-- Right View Tabs (Read / Edit / View history) + Search Input -->
+                <div class="flex flex-wrap items-end gap-3 -mb-[1px] ml-auto">
+                    <div class="flex items-end text-[13px]">
+                        <button type="button" id="tab-read" onclick="switchTab('read')" class="vector-tab active px-3 py-1.5 rounded-t-xs cursor-pointer">
+                            Read
+                        </button>
+                        <button type="button" id="tab-edit" onclick="switchTab('edit')" class="vector-tab px-3 py-1.5 rounded-t-xs cursor-pointer text-[#0645ad] hover:underline">
+                            Edit
+                        </button>
+                        <button type="button" id="tab-history" onclick="switchTab('history')" class="vector-tab px-3 py-1.5 rounded-t-xs cursor-pointer text-[#0645ad] hover:underline">
+                            View history
+                        </button>
+                    </div>
+
+                    <!-- Wikipedia Search Box -->
+                    <div class="relative mb-1.5 w-48 sm:w-64">
+                        <input
+                            type="text"
+                            id="wiki-search-input"
+                            placeholder="Search Wikipedia article..."
+                            oninput="handleArticleSearch(this.value)"
+                            class="w-full h-[28px] pl-2.5 pr-14 text-[13px] bg-white border border-[#a2a9b1] rounded-xs focus:outline-none focus:border-[#3366cc] focus:ring-1 focus:ring-[#3366cc]"
+                        />
+                        <button
+                            type="button"
+                            id="wiki-search-clear"
+                            onclick="clearArticleSearch()"
+                            class="hidden absolute right-7 top-1 text-gray-400 hover:text-gray-700 text-xs px-1"
+                            title="Clear search"
+                        >✕</button>
+                        <button
+                            type="button"
+                            onclick="handleArticleSearch(document.getElementById('wiki-search-input').value)"
+                            class="absolute right-0 top-0 h-[28px] px-2 text-gray-600 hover:text-gray-900 flex items-center justify-center"
+                            aria-label="Search"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Match Indicator Banner -->
+            <div id="search-status-bar" class="hidden bg-amber-50 border-b border-amber-200 px-6 py-1.5 text-[12px] text-amber-900 flex items-center justify-between">
+                <span id="search-status-text"></span>
+                <button type="button" onclick="clearArticleSearch()" class="wiki-link text-[12px] bg-transparent border-0">Clear highlights</button>
+            </div>
+
+            <!-- Toast / Notice Banner -->
+            <div id="wiki-notice-bar" class="hidden bg-[#eaecf0] border-b border-[#a2a9b1] px-6 py-2 text-[12.5px] text-gray-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-[#b91c1c]"></span>
+                    <span id="wiki-notice-text"></span>
+                </div>
+                <button type="button" onclick="hideNotice()" class="text-xs text-gray-500 hover:text-gray-900 font-medium bg-transparent border-0">Dismiss</button>
+            </div>
+
+            <!-- Main White Encyclopedia Content Sheet -->
+            <main id="top" class="flex-1 bg-white border-l border-b border-[#a7d7f9] px-4 sm:px-7 py-5 relative">
+
+                <!-- Minitrue Rectification Stamp Overlay -->
+                <div id="minitrue-stamp-container" class="hidden mb-4 flex flex-wrap items-center justify-between gap-3 p-3 bg-red-50/70 border border-red-300 rounded-xs">
+                    <div class="flex items-center gap-3">
+                        <div class="minitrue-stamp px-3 py-1 text-xs sm:text-sm select-none">
+                            RECTIFIED BY MINITRUE
+                        </div>
+                        <div class="text-[12.5px] text-red-950">
+                            <strong>Archival Revision Active:</strong> Pre-rectification discrepancies regarding Eurasian/Eastasian hostilities and Vaporized Persons have been corrected to match current Party orthodoxy.
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleMinitrueMode()" class="px-2.5 py-1 text-[12px] bg-white border border-red-300 text-red-800 hover:bg-red-100 rounded-xs cursor-pointer">
+                        Restore Unrectified Draft
+                    </button>
+                </div>
+
+                <!-- Article Title Header -->
+                <div class="border-b border-[#a2a9b1] pb-1 mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                    <h1 id="article-main-title" class="wiki-serif text-[26px] sm:text-[29px] font-normal text-black leading-tight">
+                        Official Artist of Oceania
+                    </h1>
+                    <span id="newspeak-subtitle" class="hidden text-[12px] font-mono bg-gray-100 border border-gray-300 px-2 py-0.5 text-gray-700 rounded-xs">
+                        Newspeak: <em>Minipax-Artprole / Ingpic-maker</em>
+                    </span>
+                </div>
+
+                <!-- Wikipedia Tagline & Hatnote -->
+                <div class="text-[12.5px] text-[#54595d] mb-3">
+                    From Wikipedia, the free encyclopedia
+                </div>
+
+                <div class="pl-4 italic text-[13px] text-[#202122] mb-4">
+                    This article is about the state-commissioned visual propagandists in George Orwell's novel <a class="wiki-link" data-term="1984">Nineteen Eighty-Four</a>. For the literary division, see <a class="wiki-link" data-term="Fiction Department">Fiction Department</a>. For audiovisual broadcast operators, see <a class="wiki-link" data-term="Telescreen">Telescreen</a>.
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- VIEW 1: READ ARTICLE VIEW                                 -->
+                <!-- ========================================================= -->
+                <div id="view-read" class="wiki-searchable-content">
+
+                    <!-- Disambiguation / Minitrue Neutrality Hatnote Box (Ambox) -->
+                    <div id="ambox-banner" class="mx-auto max-w-3xl mb-5 border border-[#a2a9b1] border-l-[10px] border-l-[#f28500] bg-[#fbfbfb] px-3.5 py-2.5 flex items-start gap-3 text-[13px]">
+                        <div class="shrink-0 mt-0.5 text-amber-600">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2L1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>This article relies on archival records maintained by the <a class="wiki-link" data-term="Ministry of Truth">Ministry of Truth</a>.</strong>
+                            <span class="block text-[12.5px] text-gray-700 mt-0.5">
+                                Historical assertions regarding the origins of <a class="wiki-link" data-term="Big Brother">Big Brother</a> iconography and the identity of individual illustrators are subject to continuous retroactive rectification.
+                                <button type="button" onclick="toggleMinitrueMode()" class="wiki-link ml-1 underline font-medium bg-transparent border-0 p-0">[Toggle Minitrue Rectification]</button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT-HAND WIKIPEDIA INFOBOX -->
+                    <table class="infobox w-full sm:w-[300px] sm:float-right sm:ml-6 mb-5 border-collapse">
+                        <tbody>
+                            <tr>
+                                <th colspan="2" class="bg-[#d8e2ef] text-center py-1.5 px-2 text-[14px] font-bold border-b border-[#a2a9b1]">
+                                    Official Artist of Oceania
+                                    <div class="text-[11px] font-normal text-gray-700">Minitrue Visual Arts Directorate</div>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="p-2.5 text-center bg-white border-b border-[#eaecf0]">
+                                    <div class="mx-auto max-w-[245px] border-2 border-neutral-900 bg-[#f4efe6] p-2 shadow-xs">
+                                        <svg viewBox="0 0 240 310" class="w-full h-auto block" role="img" aria-label="Constructivist propaganda poster showing Big Brother and Ingsoc V-emblem">
+                                            <rect width="240" height="310" fill="#f2ece1"/>
+                                            <polygon points="120,130 0,0 45,0" fill="#b91c1c" opacity="0.9"/>
+                                            <polygon points="120,130 95,0 145,0" fill="#b91c1c" opacity="0.9"/>
+                                            <polygon points="120,130 195,0 240,0" fill="#b91c1c" opacity="0.9"/>
+                                            <polygon points="120,130 240,55 240,105" fill="#b91c1c" opacity="0.85"/>
+                                            <polygon points="120,130 0,55 0,105" fill="#b91c1c" opacity="0.85"/>
+
+                                            <rect x="8" y="8" width="224" height="28" fill="#171717"/>
+                                            <text x="120" y="27" text-anchor="middle" fill="#f2ece1" font-family="Impact, Arial Black, sans-serif" font-size="16" letter-spacing="2.5">INGSOC</text>
+
+                                            <polygon points="120,52 68,185 172,185" fill="#262626"/>
+                                            <polygon points="120,52 120,185 172,185" fill="#171717"/>
+                                            <line x1="112" y1="80" x2="112" y2="175" stroke="#b91c1c" stroke-width="2"/>
+                                            <line x1="128" y1="80" x2="128" y2="175" stroke="#737373" stroke-width="2"/>
+
+                                            <circle cx="120" cy="126" r="46" fill="#e7dfd3" stroke="#171717" stroke-width="3.5"/>
+                                            <path d="M76 116 C78 82, 162 82, 164 116 C152 98, 88 98, 76 116 Z" fill="#171717"/>
+                                            <path d="M88 116 L114 121 L114 126 L88 122 Z" fill="#171717"/>
+                                            <path d="M152 116 L126 121 L126 126 L152 122 Z" fill="#171717"/>
+                                            <circle cx="102" cy="127" r="4.5" fill="#171717"/>
+                                            <circle cx="103" cy="126" r="1.2" fill="#ffffff"/>
+                                            <circle cx="138" cy="127" r="4.5" fill="#171717"/>
+                                            <circle cx="139" cy="126" r="1.2" fill="#ffffff"/>
+                                            <path d="M120 122 L116 141 L123 141" fill="none" stroke="#171717" stroke-width="2.5"/>
+                                            <path d="M92 151 Q120 139 148 151 Q144 161 120 155 Q96 161 92 151 Z" fill="#171717"/>
+
+                                            <polygon points="84,185 120,235 156,185 142,185 120,216 98,185" fill="#b91c1c"/>
+
+                                            <rect x="8" y="242" width="224" height="60" fill="#171717"/>
+                                            <text x="120" y="264" text-anchor="middle" fill="#ffffff" font-family="Impact, Arial Black, sans-serif" font-size="16.5" letter-spacing="1.2">BIG BROTHER IS</text>
+                                            <text x="120" y="287" text-anchor="middle" fill="#ef4444" font-family="Impact, Arial Black, sans-serif" font-size="18.5" letter-spacing="1.8">WATCHING YOU</text>
+                                        </svg>
+                                    </div>
+                                    <div class="text-[11px] text-gray-600 mt-1.5 leading-snug">
+                                        Standardized lithographic poster distributed throughout <a class="wiki-link" data-term="Airstrip One">Airstrip One</a>, produced by the Visual Arts Directorate.
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="text-left align-top py-1.5 px-2.5 font-bold bg-[#eaecf0]/60 w-[38%]">Jurisdiction</th>
+                                <td class="py-1.5 px-2.5">Oceania (<a class="wiki-link" data-term="Airstrip One">Airstrip One</a>, formerly Britain)</td>
+                            </tr>
+                            <tr class="border-t border-[#eaecf0]">
+                                <th class="text-left align-top py-1.5 px-2.5 font-bold bg-[#eaecf0]/60">Governing body</th>
+                                <td class="py-1.5 px-2.5"><a class="wiki-link" data-term="Ministry of Truth">Ministry of Truth</a> (Minitrue), Art &amp; Propaganda Directorate</td>
+                            </tr>
+                            <tr class="border-t border-[#eaecf0]">
+                                <th class="text-left align-top py-1.5 px-2.5 font-bold bg-[#eaecf0]/60">Ideology</th>
+                                <td class="py-1.5 px-2.5"><a class="wiki-link" data-term="Ingsoc">Ingsoc</a> (English Socialism)</td>
+                            </tr>
+                            <tr class="border-t border-[#eaecf0]">
+                                <th class="text-left align-top py-1.5 px-2.5 font-bold bg-[#eaecf0]/60">Primary mediums</th>
+                                <td class="py-1.5 px-2.5">
+                                    Lithographic posters, Victory Banners, <a class="wiki-link" data-term="Telescreen">Telescreen</a> graphics, monumental sculpture, Hate Week murals
+                                </td>
+                            </tr>
+                            <tr class="border-t border-[#eaecf0]">
+                                <th class="text-left align-top py-1.5 px-2.5 font-bold bg-[#eaecf0]/60">Notable works</th>
+                                <td class="py-1.5 px-2.5">
+                                    <ul class="list-disc pl-4 space-y-0.5">
+                                        <li><em>Big Brother Is Watching You</em> poster series</li>
+                                        <li><a class="wiki-link" data-term="Two Minutes Hate">Two Minutes Hate</a> visual reels</li>
+                                        <li id="infobox-war-work"><em>Oceania at War with Eurasia</em> banner campaign</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr class="border-t border-[#eaecf0]">
+                                <th class="text-left align-top py-1.5 px-2.5 font-bold bg-[#eaecf0]/60">Predecessors</th>
+                                <td class="py-1.5 px-2.5">Pre-Revolutionary Bourgeois Art (abolished)</td>
+                            </tr>
+                            <tr class="border-t border-[#eaecf0]">
+                                <th class="text-left align-top py-1.5 px-2.5 font-bold bg-[#eaecf0]/60">Working language</th>
+                                <td class="py-1.5 px-2.5"><a class="wiki-link" data-term="Newspeak">Newspeak</a> / Oldspeak (transitional)</td>
+                            </tr>
+                            <tr class="border-t border-[#eaecf0]">
+                                <th class="text-left align-top py-1.5 px-2.5 font-bold bg-[#eaecf0]/60">Class rank</th>
+                                <td class="py-1.5 px-2.5">Outer Party specialists (supervised by Inner Party)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- LEAD SECTION -->
+                    <p class="mb-3">
+                        An <strong>Official Artist of Oceania</strong> is a state-commissioned visual propagandist, illustrator, sculptor, or graphic technician employed by the <a class="wiki-link" data-term="Ministry of Truth">Ministry of Truth</a> (Minitrue) within the totalitarian superstate of Oceania in George Orwell's 1949 dystopian novel <a class="wiki-link" data-term="1984"><em>Nineteen Eighty-Four</em></a>.<sup class="text-[11px]"><a href="#ref-1" class="wiki-link">[1]</a></sup> Operating under the strict ideological supervision of the Inner Party, official artists are tasked with producing all sanctioned public imagery, including ubiquitous street posters, monumental civic statuary, animated <a class="wiki-link" data-term="Telescreen">telescreen</a> sequences, and mass-spectacle installations for events such as Hate Week.<sup class="text-[11px]"><a href="#ref-2" class="wiki-link">[2]</a></sup>
+                    </p>
+                    <p class="mb-3">
+                        Under the doctrine of <a class="wiki-link" data-term="Ingsoc">Ingsoc</a> (English Socialism), individual artistic expression, aesthetic autonomy, and non-utilitarian fine art are strictly prohibited as manifestations of <em>ownlife</em> (individualism and eccentricity).<sup class="text-[11px]"><a href="#ref-3" class="wiki-link">[3]</a></sup> Consequently, the Official Artist functions not as an independent creator but as an anonymous industrial artisan whose visual output enforces psychological conformity, amplifies collective hysteria during the <a class="wiki-link" data-term="Two Minutes Hate">Two Minutes Hate</a>, and retroactively alters visual history through the falsification of archival photographs.<sup class="text-[11px]"><a href="#ref-4" class="wiki-link">[4]</a></sup>
+                    </p>
+                    <p class="mb-4" id="lead-war-paragraph">
+                        During the geopolitical realignments of 1984—most notably when Oceania abruptly switched alliances from fighting <span id="dynamic-enemy-1" class="font-medium">Eurasia</span> in alliance with <span id="dynamic-ally-1" class="font-medium">Eastasia</span> to the exact opposite alignment—state illustrators were mobilized around the clock to strip, pulp, and reprint millions of street banners within hours.<sup class="text-[11px]"><a href="#ref-5" class="wiki-link">[5]</a></sup>
+                    </p>
+
+                    <!-- TABLE OF CONTENTS (TOC) -->
+                    <div id="toc" class="inline-block bg-[#f8f9fa] border border-[#a2a9b1] p-3 mb-5 text-[13px] min-w-[250px] max-w-full">
+                        <div class="font-bold text-center mb-1.5 flex items-center justify-center gap-2">
+                            <span>Contents</span>
+                            <span class="font-normal text-[11px] text-[#54595d]">[<button type="button" id="toc-toggle-btn" onclick="toggleTOC()" class="wiki-link bg-transparent border-0 p-0">hide</button>]</span>
+                        </div>
+                        <ul id="toc-list" class="space-y-1 text-[12.5px]">
+                            <li><a href="#Role_and_function_under_Ingsoc" class="wiki-link">1 Role and function under Ingsoc</a></li>
+                            <li>
+                                <a href="#Organization_within_the_Ministry_of_Truth" class="wiki-link">2 Organization within the Ministry of Truth</a>
+                                <ul class="pl-4 mt-0.5 space-y-0.5">
+                                    <li><a href="#Relationship_with_the_Fiction_Department" class="wiki-link">2.1 Relationship with the Fiction Department</a></li>
+                                    <li><a href="#Photographic_rectification_and_forgery" class="wiki-link">2.2 Photographic rectification and forgery</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#Aesthetic_style_and_iconography" class="wiki-link">3 Aesthetic style and iconography</a></li>
+                            <li><a href="#Notable_campaigns_and_works" class="wiki-link">4 Notable campaigns and works</a></li>
+                            <li><a href="#Censorship_and_unpersoning_of_artists" class="wiki-link">5 Censorship and "unpersoning" of artists</a></li>
+                            <li><a href="#See_also" class="wiki-link">6 See also</a></li>
+                            <li><a href="#References" class="wiki-link">7 References</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- SECTION 1 -->
+                    <section id="Role_and_function_under_Ingsoc" class="mb-6">
+                        <h2 class="wiki-serif text-[21px] font-normal border-b border-[#a2a9b1] pb-0.5 mb-2.5 flex items-baseline justify-between">
+                            <span>Role and function under Ingsoc</span>
+                            <span class="font-sans text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h2>
+                        <p class="mb-3">
+                            In Oceanic society, visual art is wholly subordinated to state pedagogy and emotional engineering. As articulated in Emmanuel Goldstein's forbidden treatise, <em>The Theory and Practice of Oligarchical Collectivism</em>, the Party seeks not merely obedience but total control over perception and memory.<sup class="text-[11px]"><a href="#ref-2" class="wiki-link">[2]</a></sup> Official artists translate abstract Party slogans—such as <em>War Is Peace</em>, <em>Freedom Is Slavery</em>, and <em>Ignorance Is Strength</em>—into immediate, visceral visual symbols accessible to both Outer Party members and the largely illiterate <a class="wiki-link" data-term="Proles">proles</a>.<sup class="text-[11px]"><a href="#ref-6" class="wiki-link">[6]</a></sup>
+                        </p>
+                        <p class="mb-3">
+                            Unlike pre-revolutionary art forms that invited contemplation, ambiguity, or personal interpretation, Ingsoc visual production is engineered to trigger instantaneous Pavlovian responses: reverence toward <a class="wiki-link" data-term="Big Brother">Big Brother</a>, xenophobic rage toward foreign adversaries, and vigilance against internal <a class="wiki-link" data-term="Thoughtcrime">thoughtcrime</a>.<sup class="text-[11px]"><a href="#ref-3" class="wiki-link">[3]</a></sup> Artists are strictly forbidden from signing their works; credit belongs exclusively to the Party apparatus, ensuring that no individual illustrator acquires personal prestige or cult followings.<sup class="text-[11px]"><a href="#ref-4" class="wiki-link">[4]</a></sup>
+                        </p>
+                    </section>
+
+                    <!-- SECTION 2 -->
+                    <section id="Organization_within_the_Ministry_of_Truth" class="mb-6">
+                        <h2 class="wiki-serif text-[21px] font-normal border-b border-[#a2a9b1] pb-0.5 mb-2.5 flex items-baseline justify-between">
+                            <span>Organization within the Ministry of Truth</span>
+                            <span class="font-sans text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h2>
+                        <p class="mb-3">
+                            Official artists are concentrated within the towering white concrete pyramid of the <a class="wiki-link" data-term="Ministry of Truth">Ministry of Truth</a> in London, the chief city of <a class="wiki-link" data-term="Airstrip One">Airstrip One</a>. Most visual technicians hold Outer Party rank, wearing standard blue overalls and working in vast, fluorescent-lit drafting cubicles equipped with pneumatic message tubes and Memory Holes.<sup class="text-[11px]"><a href="#ref-1" class="wiki-link">[1]</a></sup>
+                        </p>
+
+                        <h3 id="Relationship_with_the_Fiction_Department" class="text-[16.5px] font-bold mt-4 mb-1.5 flex items-baseline justify-between">
+                            <span>Relationship with the Fiction Department</span>
+                            <span class="font-normal text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h3>
+                        <p class="mb-3">
+                            The Visual Arts Directorate operates alongside the <a class="wiki-link" data-term="Fiction Department">Fiction Department</a> (<em>Ficdep</em>), where novel-writing machines and mechanized kaleidoscopes churn out standardized entertainment for the proles.<sup class="text-[11px]"><a href="#ref-7" class="wiki-link">[7]</a></sup> While Fiction Department personnel maintain the mechanical plot-generators and compose sentimental proletarian songs, official illustrators supply cover art for cheap pulp romances, lurid crime sheets, and <a class="wiki-link" data-term="Pornosec">Pornosec</a>—the sub-section producing low-grade erotic pamphlets distributed exclusively to the working masses and forbidden to Party members.<sup class="text-[11px]"><a href="#ref-7" class="wiki-link">[7]</a></sup>
+                        </p>
+
+                        <h3 id="Photographic_rectification_and_forgery" class="text-[16.5px] font-bold mt-4 mb-1.5 flex items-baseline justify-between">
+                            <span>Photographic rectification and forgery</span>
+                            <span class="font-normal text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h3>
+                        <p class="mb-3">
+                            A specialized branch of Minitrue visual artists works directly with the Records Department (<em>Recdep</em>) to retouch historical photographs, paintings, and newsreels.<sup class="text-[11px]"><a href="#ref-4" class="wiki-link">[4]</a></sup> Whenever a Party official is vaporized and declared an <a class="wiki-link" data-term="Unperson">unperson</a>, visual retouchers airbrush the individual out of group photographs, replace them with fabricated architectural backgrounds, or substitute completely invented historical figures (such as the fictional war hero Comrade Ogilvy).<sup class="text-[11px]"><a href="#ref-8" class="wiki-link">[8]</a></sup>
+                        </p>
+                    </section>
+
+                    <!-- SECTION 3 -->
+                    <section id="Aesthetic_style_and_iconography" class="mb-6">
+                        <h2 class="wiki-serif text-[21px] font-normal border-b border-[#a2a9b1] pb-0.5 mb-2.5 flex items-baseline justify-between">
+                            <span>Aesthetic style and iconography</span>
+                            <span class="font-sans text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h2>
+                        <p class="mb-3">
+                            The sanctioned aesthetic of Oceania combines monumental neoclassical statuary with stark, high-contrast lithographic constructivism. Public commissions deliberately dwarf the human observer to instill a sense of insignificance before the permanence of the state.<sup class="text-[11px]"><a href="#ref-1" class="wiki-link">[1]</a></sup>
+                        </p>
+                        <ul class="list-disc pl-6 space-y-2 mb-3">
+                            <li>
+                                <strong>Heroic Realism of Big Brother:</strong> The supreme leader is invariably depicted as a ruggedly handsome man of roughly forty-five, possessing thick black hair, a heavy black mustache, and penetrating dark eyes engineered through perspective tricks so that his gaze appears to follow the viewer from every angle.<sup class="text-[11px]"><a href="#ref-1" class="wiki-link">[1]</a></sup>
+                            </li>
+                            <li>
+                                <strong>Dehumanized Caricatures of Enemies:</strong> By contrast, depictions of the traitor <a class="wiki-link" data-term="Emmanuel Goldstein">Emmanuel Goldstein</a> exaggerate frail, sheep-like features—a narrow, bearded face, pince-nez spectacles, and a bleating expression—while enemy troops are rendered as monstrous, expressionless silhouettes advancing behind columns of tanks.<sup class="text-[11px]"><a href="#ref-3" class="wiki-link">[3]</a></sup>
+                            </li>
+                            <li>
+                                <strong>Restricted Chromatic Palette:</strong> Due to chronic shortages of pigment and paper in Airstrip One, printed posters rely heavily on stark black ink, off-white newsprint, and flat crimson or khaki blocks, reserving full-color reproduction for major Hate Week spectacles.<sup class="text-[11px]"><a href="#ref-5" class="wiki-link">[5]</a></sup>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- SECTION 4 -->
+                    <section id="Notable_campaigns_and_works" class="mb-6">
+                        <h2 class="wiki-serif text-[21px] font-normal border-b border-[#a2a9b1] pb-0.5 mb-2.5 flex items-baseline justify-between">
+                            <span>Notable campaigns and works</span>
+                            <span class="font-sans text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h2>
+
+                        <div class="overflow-x-auto mb-4">
+                            <table class="w-full border-collapse border border-[#a2a9b1] text-[13px]">
+                                <thead>
+                                    <tr class="bg-[#eaecf0] text-left">
+                                        <th class="border border-[#a2a9b1] px-3 py-1.5">Campaign / Work</th>
+                                        <th class="border border-[#a2a9b1] px-3 py-1.5">Medium</th>
+                                        <th class="border border-[#a2a9b1] px-3 py-1.5">Ideological Objective</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-white">
+                                        <td class="border border-[#a2a9b1] px-3 py-2 font-medium"><em>Big Brother Is Watching You</em> Series</td>
+                                        <td class="border border-[#a2a9b1] px-3 py-2">Colossal indoor &amp; outdoor lithographs</td>
+                                        <td class="border border-[#a2a9b1] px-3 py-2">Reinforces omnipresent surveillance in hallways, stairwells, and bombed-out gable ends.<sup class="text-[11px]"><a href="#ref-1" class="wiki-link">[1]</a></sup></td>
+                                    </tr>
+                                    <tr class="bg-[#f8f9fa]">
+                                        <td class="border border-[#a2a9b1] px-3 py-2 font-medium" id="table-war-campaign"><em>Hate Week Anti-Eurasian</em> Banners</td>
+                                        <td class="border border-[#a2a9b1] px-3 py-2">Street-spanning canvas murals &amp; effigies</td>
+                                        <td class="border border-[#a2a9b1] px-3 py-2" id="table-war-desc">Depicts Eurasian soldiers bayoneting Oceanic children; instantaneously replaced mid-speech when the enemy shifts to Eastasia.<sup class="text-[11px]"><a href="#ref-5" class="wiki-link">[5]</a></sup></td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="border border-[#a2a9b1] px-3 py-2 font-medium">Victory Square Monumental Statues</td>
+                                        <td class="border border-[#a2a9b1] px-3 py-2">Cast concrete &amp; bronze colossi</td>
+                                        <td class="border border-[#a2a9b1] px-3 py-2">Dominates central London plazas, replacing pre-revolutionary statues such as Oliver Cromwell.<sup class="text-[11px]"><a href="#ref-6" class="wiki-link">[6]</a></sup></td>
+                                    </tr>
+                                    <tr class="bg-[#f8f9fa]">
+                                        <td class="border border-[#a2a9b1] px-3 py-2 font-medium"><em>Two Minutes Hate</em> Broadcast Reels</td>
+                                        <td class="border border-[#a2a9b1] px-3 py-2">Animated telescreen montages</td>
+                                        <td class="border border-[#a2a9b1] px-3 py-2">Synchronizes Goldstein's face with marching columns of enemy troops before dissolving into the serene countenance of Big Brother.<sup class="text-[11px]"><a href="#ref-3" class="wiki-link">[3]</a></sup></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 5 -->
+                    <section id="Censorship_and_unpersoning_of_artists" class="mb-6">
+                        <h2 class="wiki-serif text-[21px] font-normal border-b border-[#a2a9b1] pb-0.5 mb-2.5 flex items-baseline justify-between">
+                            <span>Censorship and "unpersoning" of artists</span>
+                            <span class="font-sans text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h2>
+                        <p class="mb-3" id="unperson-paragraph">
+                            Because visual symbols are central to <a class="wiki-link" data-term="Doublethink">doublethink</a>, the penalty for aesthetic deviation or slow ideological adaptation is severe. Any illustrator whose line work exhibits unauthorized stylistic flourishes, melancholic undertones, or hesitation during sudden geopolitical reversals risks arrest by the <a class="wiki-link" data-term="Thought Police">Thought Police</a>.<sup class="text-[11px]"><a href="#ref-8" class="wiki-link">[8]</a></sup>
+                        </p>
+                        <p class="mb-3" id="unperson-detail">
+                            Once arrested, the artist is vaporized in the cellars of the <a class="wiki-link" data-term="Ministry of Love">Ministry of Love</a>, and their former colleagues in the Visual Arts Directorate are ordered to erase every surviving draft, stencil, and payroll record bearing the purged artist's name—rendering them an <a class="wiki-link" data-term="Unperson">unperson</a> who never existed.<sup class="text-[11px]"><a href="#ref-8" class="wiki-link">[8]</a></sup>
+                        </p>
+                    </section>
+
+                    <!-- SECTION 6: SEE ALSO -->
+                    <section id="See_also" class="mb-6">
+                        <h2 class="wiki-serif text-[21px] font-normal border-b border-[#a2a9b1] pb-0.5 mb-2.5 flex items-baseline justify-between">
+                            <span>See also</span>
+                            <span class="font-sans text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h2>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li><a class="wiki-link" data-term="Ministry of Truth">Ministry of Truth</a></li>
+                            <li><a class="wiki-link" data-term="Fiction Department">Fiction Department</a></li>
+                            <li><a class="wiki-link" data-term="Two Minutes Hate">Two Minutes Hate</a></li>
+                            <li><a class="wiki-link" data-term="Newspeak">Newspeak</a></li>
+                            <li><a class="wiki-link" data-term="Doublethink">Doublethink</a></li>
+                            <li><a class="wiki-link" data-term="Big Brother">Big Brother</a></li>
+                        </ul>
+                    </section>
+
+                    <!-- SECTION 7: REFERENCES -->
+                    <section id="References" class="mb-6">
+                        <h2 class="wiki-serif text-[21px] font-normal border-b border-[#a2a9b1] pb-0.5 mb-2.5 flex items-baseline justify-between">
+                            <span>References</span>
+                            <span class="font-sans text-[12px] text-[#54595d]">[<button type="button" onclick="switchTab('edit')" class="wiki-link bg-transparent border-0 p-0">edit</button>]</span>
+                        </h2>
+                        <ol class="list-decimal pl-6 space-y-1 text-[12.5px] text-[#202122]">
+                            <li id="ref-1">Orwell, George (1949). <em>Nineteen Eighty-Four</em>. Part One, Chapter 1 (Description of the "Big Brother Is Watching You" posters and the pyramidal structure of the Ministry of Truth). London: Secker &amp; Warburg.</li>
+                            <li id="ref-2">Orwell, George (1949). <em>Nineteen Eighty-Four</em>. Part Two, Chapter 9 ("The Theory and Practice of Oligarchical Collectivism" on the suppression of art and objective truth under Ingsoc).</li>
+                            <li id="ref-3">Orwell, George (1949). <em>Nineteen Eighty-Four</em>. Part One, Chapter 1 (Visual choreography and telescreen imagery of the Two Minutes Hate).</li>
+                            <li id="ref-4">Orwell, George (1949). <em>Nineteen Eighty-Four</em>. Part One, Chapter 4 (Operations of the Records Department, memory holes, and archival falsification).</li>
+                            <li id="ref-5">Orwell, George (1949). <em>Nineteen Eighty-Four</em>. Part Two, Chapter 9 (Hate Week banners and the instantaneous replacement of anti-Eurasian posters with anti-Eastasian imagery).</li>
+                            <li id="ref-6">Orwell, George (1949). <em>Nineteen Eighty-Four</em>. Part Two, Chapter 1 (Victory Square statuary and civic slogans in Airstrip One).</li>
+                            <li id="ref-7">Orwell, George (1949). <em>Nineteen Eighty-Four</em>. Part Two, Chapter 3 (Julia's work in the Fiction Department and the Pornosec sub-directorate).</li>
+                            <li id="ref-8">Orwell, George (1949). <em>Nineteen Eighty-Four</em>. Part One, Chapter 5 (Syme's discussion of Newspeak, orthodoxy, and the vaporization of unpersons).</li>
+                        </ol>
+                    </section>
+
+                    <!-- CATEGORIES BOX AT BOTTOM -->
+                    <div class="mt-6 border border-[#a2a9b1] bg-[#f8f9fa] px-3 py-2 text-[12.5px] flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span class="font-medium text-[#202122]">Categories:</span>
+                        <button type="button" onclick="showNotice('Category:Nineteen Eighty-Four — 48 articles indexed.')" class="wiki-link bg-transparent border-0 p-0">Nineteen Eighty-Four</button>
+                        <span class="text-gray-400">|</span>
+                        <button type="button" onclick="showNotice('Category:Fictional occupations — Includes Records Department Clerk, Thought Police Agent, and Official Artist.')" class="wiki-link bg-transparent border-0 p-0">Fictional occupations</button>
+                        <span class="text-gray-400">|</span>
+                        <button type="button" onclick="showNotice('Category:Propaganda in fiction — Visual and auditory conditioning in dystopian literature.')" class="wiki-link bg-transparent border-0 p-0">Propaganda in fiction</button>
+                        <span class="text-gray-400">|</span>
+                        <button type="button" onclick="showNotice('Category:Ingsoc — Institutions and doctrines of the Party of Oceania.')" class="wiki-link bg-transparent border-0 p-0">Ingsoc</button>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- VIEW 2: EDIT WIKITEXT VIEW                                -->
+                <!-- ========================================================= -->
+                <div id="view-edit" class="hidden">
+                    <div class="mb-3 p-3 bg-amber-50 border border-amber-300 text-[13px] text-amber-950 flex items-start gap-2.5">
+                        <span class="font-bold text-amber-700">⚠ Minitrue Editing Notice:</span>
+                        <span>
+                            You are editing the source wikitext for <strong>Official Artist of Oceania</strong>. All unauthorized modifications are logged by the Records Department (<em>Recdep</em>). Unorthodox edits will be dropped down the nearest Memory Hole.
+                        </span>
+                    </div>
+
+                    <!-- Mock WikiEditor Toolbar -->
+                    <div class="border border-[#a2a9b1] border-b-0 bg-[#f8f9fa] px-2.5 py-1.5 flex flex-wrap items-center gap-2 text-[12px] text-gray-700">
+                        <button type="button" onclick="insertWikitext('\'\'\'', '\'\'\'')" class="px-2 py-0.5 bg-white border border-gray-300 rounded-xs font-bold hover:bg-gray-100">B</button>
+                        <button type="button" onclick="insertWikitext('\'\'', '\'\'')" class="px-2 py-0.5 bg-white border border-gray-300 rounded-xs italic hover:bg-gray-100">I</button>
+                        <button type="button" onclick="insertWikitext('[[', ']]')" class="px-2 py-0.5 bg-white border border-gray-300 rounded-xs text-[#0645ad] hover:bg-gray-100">[[Link]]</button>
+                        <button type="button" onclick="insertWikitext('== ', ' ==')" class="px-2 py-0.5 bg-white border border-gray-300 rounded-xs hover:bg-gray-100">Heading</button>
+                        <button type="button" onclick="insertWikitext('<ref>', '</ref>')" class="px-2 py-0.5 bg-white border border-gray-300 rounded-xs hover:bg-gray-100">&lt;ref&gt;</button>
+                        <span class="ml-auto text-[11px] text-gray-500">Wikitext markup mode</span>
+                    </div>
+
+                    <textarea id="wikitext-editor" rows="18" class="wikitext-area w-full p-3 text-[13px] border border-[#a2a9b1] focus:outline-none focus:border-[#3366cc] bg-white text-gray-900">{{Infobox occupation
+| title         = Official Artist of Oceania
+| image         = Big_Brother_Watching_Lithograph_1984.svg
+| caption       = Standardized lithographic poster distributed throughout [[Airstrip One]]
+| jurisdiction  = Oceania ([[Airstrip One]])
+| governing     = [[Ministry of Truth]] (Minitrue), Visual Arts Directorate
+| ideology      = [[Ingsoc]] (English Socialism)
+| mediums       = Lithographic posters, Victory Banners, [[Telescreen]] graphics, Hate Week murals
+| works         = "Big Brother Is Watching You" series, [[Two Minutes Hate]] reels
+| predecessors  = Pre-Revolutionary Bourgeois Art (abolished)
+| language      = [[Newspeak]] / Oldspeak (transitional)
+}}
+
+An '''Official Artist of Oceania''' is a state-commissioned visual propagandist, illustrator, sculptor, or graphic technician employed by the [[Ministry of Truth]] (Minitrue) within the totalitarian superstate of Oceania in George Orwell's 1949 novel ''[[Nineteen Eighty-Four]]''.&lt;ref&gt;Orwell (1949), Part One, Chapter 1.&lt;/ref&gt;
+
+== Role and function under Ingsoc ==
+Under the doctrine of [[Ingsoc]], individual artistic expression and aesthetic autonomy are strictly prohibited as manifestations of ''ownlife''. Official artists translate Party slogans into visceral public symbols designed to reinforce [[doublethink]] and devotion to [[Big Brother]].
+
+== Organization within the Ministry of Truth ==
+Visual artists hold Outer Party rank and work alongside the [[Fiction Department]] and Records Department, where photographic retouchers erase vaporized [[unperson]]s from archival imagery.
+
+== Aesthetic style and iconography ==
+* '''Heroic Realism of Big Brother:''' Depicted with thick black hair, a heavy mustache, and perspective-engineered eyes that follow every observer.
+* '''Dehumanized Caricatures:''' [[Emmanuel Goldstein]] and enemy soldiers are rendered in stark, monstrous contrast.
+
+[[Category:Nineteen Eighty-Four]]
+[[Category:Fictional occupations]]
+[[Category:Propaganda in fiction]]
+[[Category:Ingsoc]]</textarea>
+
+                    <div class="mt-3 p-3 bg-[#f8f9fa] border border-[#a2a9b1] space-y-2.5">
+                        <div>
+                            <label class="block text-[12px] font-bold mb-1">Edit summary (briefly describe your rectification):</label>
+                            <input type="text" id="edit-summary-input" value="Rectified enemy combatant designations per Minitrue Bulletin #409" class="w-full px-2.5 py-1 text-[13px] border border-[#a2a9b1] bg-white"/>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="saveWikitextEdit()" class="px-3.5 py-1.5 bg-[#3366cc] hover:bg-[#2a4b8d] text-white font-bold text-[13px] rounded-xs cursor-pointer">
+                                Publish changes
+                            </button>
+                            <button type="button" onclick="switchTab('read')" class="px-3 py-1.5 bg-white hover:bg-gray-100 text-gray-800 border border-[#a2a9b1] text-[13px] rounded-xs cursor-pointer">
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- VIEW 3: VIEW HISTORY (MINITRUE REVISION LOGS)             -->
+                <!-- ========================================================= -->
+                <div id="view-history" class="hidden">
+                    <div class="mb-4 text-[13px] text-gray-700">
+                        <p class="mb-2">
+                            Revision history of <strong>Official Artist of Oceania</strong> as maintained by the <a class="wiki-link" data-term="Ministry of Truth">Ministry of Truth</a> Records Department.
+                            <span class="text-red-700 font-medium">Note: Revisions marked [MEMORY HOLE] have been retroactively unpersoned.</span>
+                        </p>
+                    </div>
+
+                    <ul id="revision-history-list" class="space-y-2 text-[12.5px] border-t border-b border-[#a2a9b1] py-3">
+                        <li class="flex flex-wrap items-baseline gap-2 py-1 border-b border-gray-100">
+                            <span class="font-mono text-gray-500">(cur | prev)</span>
+                            <span class="font-medium text-gray-900">14:08, 4 April 1984</span>
+                            <button type="button" onclick="showNotice('User:Minitrue_Recdep_04 — Inner Party automated archival bot.')" class="wiki-link font-medium bg-transparent border-0 p-0">Minitrue_Recdep_04</button>
+                            <span class="text-gray-500">(talk | contribs)</span>
+                            <span class="text-green-700 font-mono">(+412)</span>
+                            <span class="italic text-gray-700">(Rectified Hate Week poster references; confirmed Oceania has ALWAYS been at war with Eastasia)</span>
+                        </li>
+                        <li class="flex flex-wrap items-baseline gap-2 py-1 border-b border-gray-100">
+                            <span class="font-mono text-gray-500">(cur | prev)</span>
+                            <span class="font-medium text-gray-900">09:42, 2 April 1984</span>
+                            <button type="button" onclick="showNotice('User:W.Smith6079 — Outer Party clerk, Records Department (Status: Under observation).')" class="wiki-link bg-transparent border-0 p-0">W.Smith6079</button>
+                            <span class="text-gray-500">(talk | contribs)</span>
+                            <span class="text-red-700 font-mono">(-1,180)</span>
+                            <span class="italic text-gray-700">(Removed references to vaporized illustrator Comrade Withers; substituted Comrade Ogilvy)</span>
+                        </li>
+                        <li class="flex flex-wrap items-baseline gap-2 py-1 border-b border-gray-100">
+                            <span class="font-mono text-gray-500">(cur | prev)</span>
+                            <span class="font-medium text-gray-900">18:15, 19 March 1984</span>
+                            <button type="button" onclick="showNotice('User:T.Parsons — Outer Party member, enthusiastic Hate Week volunteer.')" class="wiki-link bg-transparent border-0 p-0">T.Parsons</button>
+                            <span class="text-gray-500">(talk | contribs)</span>
+                            <span class="text-green-700 font-mono">(+245)</span>
+                            <span class="italic text-gray-700">(Added details on Victory Square bunting and Junior Spies poster distribution! Doubleplusgood!)</span>
+                        </li>
+                        <li class="flex flex-wrap items-baseline gap-2 py-1 text-gray-400 line-through">
+                            <span class="font-mono">(prev)</span>
+                            <span>03:11, 12 January 1984</span>
+                            <span>[UNPERSON — MEMORY HOLE]</span>
+                            <span class="italic">(Revision suppressed by Thought Police directive)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- VIEW 4: TALK PAGE VIEW                                    -->
+                <!-- ========================================================= -->
+                <div id="view-talk" class="hidden">
+                    <div class="mb-4 p-3 bg-[#f8f9fa] border border-[#a2a9b1] text-[13px]">
+                        <strong>This is the talk page for discussing improvements to the <button type="button" onclick="switchTab('read')" class="wiki-link bg-transparent border-0 p-0 font-bold">Official Artist of Oceania</button> article.</strong>
+                        <p class="text-gray-600 mt-1">Please sign and date your posts by typing four tildes (<code>~~~~</code>). Unorthodox speculation constitutes <em>thoughtcrime</em>.</p>
+                    </div>
+
+                    <div id="talk-threads" class="space-y-4 text-[13px]">
+                        <div class="border-b border-gray-200 pb-3">
+                            <h3 class="wiki-serif text-[18px] mb-1">Discrepancy in Hate Week enemy banners</h3>
+                            <p class="mb-2">
+                                Earlier today, the infobox listed <em>"Oceania at War with Eurasia"</em> as a notable campaign, whereas the loudspeakers in Victory Square clearly announced that Oceania has always been at war with Eastasia. Have the official artists already updated the lithograph plates? — <span class="wiki-link">W.Smith6079</span> (talk) 11:20, 4 April 1984 (UTC)
+                            </p>
+                            <p class="pl-5 border-l-2 border-red-300 text-gray-800">
+                                <strong>Correction:</strong> No discrepancy ever existed. Oceania is at war with Eastasia; Oceania has always been at war with Eastasia. Use the <strong>Rectify Article</strong> button in the left Minitrue Oversight panel if your terminal cache displays obsolete bourgeois hallucinations. — <span class="wiki-link font-medium">Minitrue_Recdep_04</span> (talk) 11:21, 4 April 1984 (UTC)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Talk Reply Box -->
+                    <form id="talk-reply-form" class="mt-5 p-3.5 bg-[#f8f9fa] border border-[#a2a9b1] space-y-2.5">
+                        <label for="talk-reply-input" class="block text-[12.5px] font-bold">Add comment to Talk page:</label>
+                        <textarea id="talk-reply-input" rows="3" placeholder="Enter archival remark... (append ~~~~ to auto-sign)" class="w-full p-2 text-[13px] border border-[#a2a9b1] bg-white focus:outline-none focus:border-[#3366cc]" required></textarea>
+                        <button type="submit" class="px-3 py-1.5 bg-[#3366cc] hover:bg-[#2a4b8d] text-white font-bold text-[12.5px] rounded-xs cursor-pointer">
+                            Post comment
+                        </button>
+                    </form>
+                </div>
+
+            </main>
+
+            <!-- Wikipedia Footer -->
+            <footer class="bg-[#f6f6f6] px-4 sm:px-7 py-5 text-[11.5px] text-[#54595d] space-y-2">
+                <p id="footer-last-edited">
+                    This page was last edited on 4 April 1984, at 14:08 (UTC), under supervision of the Ministry of Truth.
+                </p>
+                <p>
+                    Text is available under the <button type="button" onclick="showNotice('Creative Commons Attribution-ShareAlike 4.0 License (subject to Ingsoc Orthodoxy Amendments).')" class="wiki-link bg-transparent border-0 p-0">Creative Commons Attribution-ShareAlike 4.0 License</button>; additional terms may apply under Party Directive 101.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-1">
+                    <button type="button" onclick="showNotice('Privacy Policy: There is no privacy. Big Brother is watching you.')" class="wiki-link bg-transparent border-0 p-0">Privacy policy</button>
+                    <button type="button" onclick="switchTab('read')" class="wiki-link bg-transparent border-0 p-0">About Wikipedia</button>
+                    <button type="button" onclick="toggleMinitrueMode()" class="wiki-link bg-transparent border-0 p-0">Disclaimers</button>
+                    <button type="button" onclick="showNotice('Ministry of Love pneumatic tube dispatch #99.')" class="wiki-link bg-transparent border-0 p-0">Contact Wikipedia</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Floating Hover Preview Card for Lore Terms (Wikipedia Page Previews style) -->
+    <div id="wiki-preview-card" class="wiki-tooltip hidden fixed z-50 w-[300px] bg-white border border-[#a2a9b1] rounded-xs p-3 text-[12.5px] pointer-events-none">
+        <div class="flex items-center justify-between border-b border-gray-200 pb-1 mb-1.5">
+            <span id="preview-title" class="font-bold text-[#202122] text-[13.5px]"></span>
+            <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded-xs">Ingsoc Lore</span>
+        </div>
+        <p id="preview-body" class="text-[#202122] leading-snug"></p>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. LORE DICTIONARY FOR WIKIPEDIA HOVER PREVIEW CARDS
+        // =========================================================================
+        const LORE_DEFINITIONS = {
+            "1984": {
+                title: "Nineteen Eighty-Four",
+                desc: "A 1949 dystopian social science fiction novel and cautionary tale by English writer George Orwell, depicting life in Airstrip One under the totalitarian rule of Big Brother and the Party."
+            },
+            "Ministry of Truth": {
+                title: "Ministry of Truth (Minitrue)",
+                desc: "One of the four ministries of Oceania. Housed in an enormous white concrete pyramid in London, it controls news, entertainment, education, and the fine arts—constantly falsifying historical records."
+            },
+            "Ingsoc": {
+                title: "Ingsoc (English Socialism)",
+                desc: "The ruling political ideology and totalitarian regime of Oceania, dedicated to maintaining permanent power through doublethink, Newspeak, and perpetual warfare."
+            },
+            "Big Brother": {
+                title: "Big Brother",
+                desc: "The ostensible supreme leader and personification of the Party in Oceania, whose mustachioed face appears on posters and telescreens with the caption 'BIG BROTHER IS WATCHING YOU'."
+            },
+            "Two Minutes Hate": {
+                title: "Two Minutes Hate",
+                desc: "A daily ritual in which Party members watch a propaganda film depicting Emmanuel Goldstein and enemy soldiers, inducing collective frenzy before culminating in adoration of Big Brother."
+            },
+            "Newspeak": {
+                title: "Newspeak",
+                desc: "The controlled official language of Oceania, engineered to systematically diminish the range of human thought and render unorthodox ideas ('thoughtcrime') literally unthinkable."
+            },
+            "Airstrip One": {
+                title: "Airstrip One",
+                desc: "The province of Oceania formerly known as Great Britain, serving as a fortified military base and home to the novel's protagonist, Winston Smith."
+            },
+            "Unperson": {
+                title: "Unperson",
+                desc: "Someone who has been vaporized by the Thought Police and completely erased from all photographs, books, records, and public memory as though they had never existed."
+            },
+            "Telescreen": {
+                title: "Telescreen",
+                desc: "Two-way television devices installed in all Party residences and public spaces that simultaneously broadcast state propaganda and monitor citizens' movements and expressions."
+            },
+            "Fiction Department": {
+                title: "Fiction Department (Ficdep)",
+                desc: "A division of the Ministry of Truth that utilizes mechanical novel-writing machines to produce standardized pulp literature, songs, and pornography for the proles."
+            },
+            "Proles": {
+                title: "Proles (Proletariat)",
+                desc: "The working-class masses comprising roughly 85% of Oceania's population, kept pacified through cheap entertainment, beer, lotteries, and simplified visual propaganda."
+            },
+            "Thoughtcrime": {
+                title: "Thoughtcrime (Crimethink)",
+                desc: "The act of holding unspoken beliefs, doubts, or aesthetic preferences contrary to Ingsoc orthodoxy—considered the foundational crime containing all others."
+            },
+            "Pornosec": {
+                title: "Pornosec",
+                desc: "A clandestine sub-section of the Fiction Department producing low-grade erotic pamphlets distributed exclusively to the proles and strictly forbidden to Party members."
+            },
+            "Emmanuel Goldstein": {
+                title: "Emmanuel Goldstein",
+                desc: "The Principal Enemy of the People and alleged leader of the underground Brotherhood, used as the primary focus of fear and hatred during the Two Minutes Hate."
+            },
+            "Doublethink": {
+                title: "Doublethink",
+                desc: "The power of holding two contradictory beliefs in one's mind simultaneously, and accepting both of them—essential for accepting instant historical rectifications."
+            },
+            "Thought Police": {
+                title: "Thought Police (Thinkpol)",
+                desc: "The secret police force of Oceania tasked with uncovering and punishing thoughtcrime through surveillance, informants, and arrest."
+            },
+            "Ministry of Love": {
+                title: "Ministry of Love (Miniluv)",
+                desc: "The windowless, barbed-wire fortress responsible for law, order, interrogation, torture, and ideological conversion inside Room 101."
+            }
+        };
+
+        // =========================================================================
+        // 2. DELEGATED HOVER PREVIEW CARD LOGIC (Survives DOM Rectification)
+        // =========================================================================
+        const previewCard = document.getElementById("wiki-preview-card");
+        const previewTitle = document.getElementById("preview-title");
+        const previewBody = document.getElementById("preview-body");
+        let activePreviewLink = null;
+
+        document.addEventListener("mouseover", (e) => {
+            const link = e.target.closest(".wiki-link[data-term]");
+            if (!link) return;
+
+            const term = link.getAttribute("data-term");
+            const info = LORE_DEFINITIONS[term];
+            if (!info) return;
+
+            activePreviewLink = link;
+            previewTitle.textContent = info.title;
+            previewBody.textContent = info.desc;
+            previewCard.classList.remove("hidden");
+            positionPreviewCard(e);
+        });
+
+        document.addEventListener("mousemove", (e) => {
+            if (!activePreviewLink) return;
+            positionPreviewCard(e);
+        });
+
+        document.addEventListener("mouseout", (e) => {
+            if (!activePreviewLink) return;
+            const related = e.relatedTarget;
+            if (!related || !activePreviewLink.contains(related)) {
+                activePreviewLink = null;
+                previewCard.classList.add("hidden");
+            }
+        });
+
+        function positionPreviewCard(e) {
+            const offset = 14;
+            let x = e.clientX + offset;
+            let y = e.clientY + offset;
+
+            const cardWidth = 300;
+            const cardHeight = 135;
+
+            if (x + cardWidth > window.innerWidth - 12) {
+                x = e.clientX - cardWidth - offset;
+            }
+            if (y + cardHeight > window.innerHeight - 12) {
+                y = e.clientY - cardHeight - offset;
+            }
+
+            previewCard.style.left = `${Math.max(8, x)}px`;
+            previewCard.style.top = `${Math.max(8, y)}px`;
+        }
+
+        // =========================================================================
+        // 3. INTERACTIVE MINITRUE RECTIFICATION MODE
+        // =========================================================================
+        let isMinitrueRectified = false;
+
+        function toggleMinitrueMode() {
+            isMinitrueRectified = !isMinitrueRectified;
+
+            const stampContainer = document.getElementById("minitrue-stamp-container");
+            const badge = document.getElementById("minitrue-badge");
+            const infoboxWarWork = document.getElementById("infobox-war-work");
+            const enemy1 = document.getElementById("dynamic-enemy-1");
+            const ally1 = document.getElementById("dynamic-ally-1");
+            const tableCampaign = document.getElementById("table-war-campaign");
+            const tableDesc = document.getElementById("table-war-desc");
+            const unpersonDetail = document.getElementById("unperson-detail");
+
+            if (isMinitrueRectified) {
+                stampContainer.classList.remove("hidden");
+                badge.textContent = "ACTIVE";
+                badge.className = "px-1 py-0.2 text-[9px] rounded bg-red-700 text-white font-bold";
+
+                infoboxWarWork.innerHTML = '<em>Oceania Has Always Been at War with Eastasia</em> banner campaign';
+                enemy1.textContent = "Eastasia";
+                ally1.textContent = "Eurasia";
+
+                tableCampaign.innerHTML = '<em>Hate Week Anti-Eastasian</em> Banners';
+                tableDesc.innerHTML = 'Depicts Eastasian soldiers bayoneting Oceanic children; confirms Oceania has <strong>always</strong> been at war with Eastasia.<sup class="text-[11px]"><a href="#ref-5" class="wiki-link">[5]</a></sup>';
+
+                unpersonDetail.innerHTML = 'Under the benevolent guidance of the <a class="wiki-link" data-term="Ministry of Love">Ministry of Love</a>, unorthodox illustrators are voluntarily rehabilitated, and all historical records reflect uninterrupted loyalty to <a class="wiki-link" data-term="Big Brother">Big Brother</a>.<sup class="text-[11px]"><a href="#ref-8" class="wiki-link">[8]</a></sup>';
+
+                [infoboxWarWork, enemy1, ally1, tableCampaign, tableDesc, unpersonDetail].forEach(el => {
+                    el.classList.add("rectified-flash");
+                    setTimeout(() => el.classList.remove("rectified-flash"), 1400);
+                });
+
+                showNotice("MINITRUE DIRECTIVE EXECUTED: Historical references rectified to match current Party orthodoxy.");
+            } else {
+                stampContainer.classList.add("hidden");
+                badge.textContent = "OFF";
+                badge.className = "px-1 py-0.2 text-[9px] rounded bg-gray-200 text-gray-700 font-bold";
+
+                infoboxWarWork.innerHTML = '<em>Oceania at War with Eurasia</em> banner campaign';
+                enemy1.textContent = "Eurasia";
+                ally1.textContent = "Eastasia";
+
+                tableCampaign.innerHTML = '<em>Hate Week Anti-Eurasian</em> Banners';
+                tableDesc.innerHTML = 'Depicts Eurasian soldiers bayoneting Oceanic children; instantaneously replaced mid-speech when the enemy shifts to Eastasia.<sup class="text-[11px]"><a href="#ref-5" class="wiki-link">[5]</a></sup>';
+
+                unpersonDetail.innerHTML = 'Once arrested, the artist is vaporized in the cellars of the <a class="wiki-link" data-term="Ministry of Love">Ministry of Love</a>, and their former colleagues in the Visual Arts Directorate are ordered to erase every surviving draft, stencil, and payroll record bearing the purged artist\'s name—rendering them an <a class="wiki-link" data-term="Unperson">unperson</a> who never existed.<sup class="text-[11px]"><a href="#ref-8" class="wiki-link">[8]</a></sup>';
+
+                showNotice("Unrectified archival view restored. Caution: Possession of unrectified records is thoughtcrime.");
+            }
+        }
+
+        // =========================================================================
+        // 4. TAB SWITCHING (READ / EDIT / VIEW HISTORY / TALK)
+        // =========================================================================
+        function switchTab(tabName) {
+            const views = ["read", "edit", "history", "talk"];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.add("hidden");
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove("hidden");
+
+            const tabArticle = document.getElementById("tab-article");
+            const tabTalk = document.getElementById("tab-talk");
+            const tabRead = document.getElementById("tab-read");
+            const tabEdit = document.getElementById("tab-edit");
+            const tabHistory = document.getElementById("tab-history");
+
+            [tabArticle, tabTalk, tabRead, tabEdit, tabHistory].forEach(t => {
+                t.classList.remove("active");
+                t.classList.add("text-[#0645ad]");
+            });
+
+            if (tabName === "talk") {
+                tabTalk.classList.add("active");
+                tabTalk.classList.remove("text-[#0645ad]");
+            } else {
+                tabArticle.classList.add("active");
+                tabArticle.classList.remove("text-[#0645ad]");
+
+                const activeRightTab = document.getElementById(`tab-${tabName}`);
+                if (activeRightTab) {
+                    activeRightTab.classList.add("active");
+                    activeRightTab.classList.remove("text-[#0645ad]");
+                }
+            }
+        }
+
+        // =========================================================================
+        // 5. WIKITEXT EDITOR, TALK PAGE & REVISION LOG HANDLERS
+        // =========================================================================
+        function insertWikitext(openTag, closeTag) {
+            const textarea = document.getElementById("wikitext-editor");
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selected = textarea.value.substring(start, end) || "text";
+            const replacement = openTag + selected + closeTag;
+            textarea.value = textarea.value.substring(0, start) + replacement + textarea.value.substring(end);
+            textarea.focus();
+        }
+
+        function saveWikitextEdit() {
+            const summary = document.getElementById("edit-summary-input").value.trim() || "Minor orthodoxy rectification";
+            const historyList = document.getElementById("revision-history-list");
+            const now = new Date();
+            const timeStr = now.toTimeString().slice(0, 5);
+
+            const newItem = document.createElement("li");
+            newItem.className = "flex flex-wrap items-baseline gap-2 py-1 border-b border-gray-100 bg-green-50/60 px-1";
+            newItem.innerHTML = `
+                <span class="font-mono text-gray-500">(cur | prev)</span>
+                <span class="font-medium text-gray-900">${timeStr}, 4 April 1984</span>
+                <span class="wiki-link font-medium">Citizen_OuterParty</span>
+                <span class="text-gray-500">(talk | contribs)</span>
+                <span class="text-green-700 font-mono">(+64)</span>
+                <span class="italic text-gray-700">(${escapeHtml(summary)})</span>
+            `;
+            historyList.prepend(newItem);
+
+            document.getElementById("footer-last-edited").textContent =
+                `This page was last edited on 4 April 1984, at ${timeStr} (UTC), under supervision of the Ministry of Truth.`;
+
+            switchTab("read");
+            showNotice(`Edit published and logged in Minitrue revision history: "${summary}"`);
+        }
+
+        document.getElementById("talk-reply-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const input = document.getElementById("talk-reply-input");
+            const raw = input.value.trim();
+            if (!raw) return;
+
+            const now = new Date();
+            const timeStr = now.toTimeString().slice(0, 5);
+            const author = loggedIn ? "Comrade_6079" : "Anonymous_Citizen";
+            const formatted = escapeHtml(raw).replace(/~~~~/g, `— <span class="wiki-link">${author}</span> (talk) ${timeStr}, 4 April 1984 (UTC)`);
+
+            const thread = document.createElement("div");
+            thread.className = "border-b border-gray-200 pb-3";
+            thread.innerHTML = `
+                <p class="mb-2">${formatted}</p>
+                <p class="pl-5 border-l-2 border-red-300 text-gray-800">
+                    <strong>Automated Minitrue Notice:</strong> Your remark has been indexed by the Records Department for orthodoxy verification. — <span class="wiki-link font-medium">Minitrue_Recdep_04</span> (talk) ${timeStr}, 4 April 1984 (UTC)
+                </p>
+            `;
+            document.getElementById("talk-threads").appendChild(thread);
+            input.value = "";
+            showNotice("Talk page comment logged by the Records Department.");
+        });
+
+        // =========================================================================
+        // 6. REAL-TIME ARTICLE SEARCH & HIGHLIGHTING
+        // =========================================================================
+        function handleArticleSearch(query) {
+            const clearBtn = document.getElementById("wiki-search-clear");
+            const statusBar = document.getElementById("search-status-bar");
+            const statusText = document.getElementById("search-status-text");
+
+            clearHighlights();
+
+            const trimmed = query.trim();
+            if (!trimmed) {
+                clearBtn.classList.add("hidden");
+                statusBar.classList.add("hidden");
+                return;
+            }
+
+            clearBtn.classList.remove("hidden");
+
+            if (trimmed.length < 2) {
+                statusBar.classList.remove("hidden");
+                statusText.textContent = "Type at least 2 characters to search within the article...";
+                return;
+            }
+
+            switchTab("read");
+
+            const container = document.getElementById("view-read");
+            const count = highlightTextNodes(container, trimmed);
+
+            statusBar.classList.remove("hidden");
+            if (count > 0) {
+                statusText.textContent = `Found ${count} matching occurrence${count === 1 ? "" : "s"} for "${trimmed}" in this article.`;
+                const firstMark = container.querySelector("mark.wiki-highlight");
+                if (firstMark) {
+                    firstMark.scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+            } else {
+                statusText.textContent = `No occurrences of "${trimmed}" found (or term has been vaporized into the Memory Hole).`;
+            }
+        }
+
+        function highlightTextNodes(root, term) {
+            const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const regex = new RegExp(`(${escaped})`, "gi");
+            let matches = 0;
+
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+                acceptNode: function(node) {
+                    if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                    const parent = node.parentElement;
+                    if (!parent || ["SCRIPT", "STYLE", "MARK", "BUTTON"].includes(parent.tagName)) {
+                        return NodeFilter.FILTER_REJECT;
+                    }
+                    return NodeFilter.FILTER_ACCEPT;
+                }
+            });
+
+            const textNodes = [];
+            while (walker.nextNode()) {
+                textNodes.push(walker.currentNode);
+            }
+
+            textNodes.forEach(node => {
+                if (regex.test(node.nodeValue)) {
+                    const span = document.createElement("span");
+                    span.className = "wiki-highlight-wrapper";
+                    span.innerHTML = node.nodeValue.replace(regex, (match) => {
+                        matches++;
+                        return `<mark class="wiki-highlight">${match}</mark>`;
+                    });
+                    node.parentNode.replaceChild(span, node);
+                }
+            });
+
+            return matches;
+        }
+
+        function clearHighlights() {
+            document.querySelectorAll("span.wiki-highlight-wrapper").forEach(wrapper => {
+                const textNode = document.createTextNode(wrapper.textContent);
+                wrapper.parentNode.replaceChild(textNode, wrapper);
+            });
+        }
+
+        function clearArticleSearch() {
+            const input = document.getElementById("wiki-search-input");
+            input.value = "";
+            clearHighlights();
+            document.getElementById("wiki-search-clear").classList.add("hidden");
+            document.getElementById("search-status-bar").classList.add("hidden");
+        }
+
+        // =========================================================================
+        // 7. UTILITY & UI INTERACTION HELPERS
+        // =========================================================================
+        function toggleTOC() {
+            const list = document.getElementById("toc-list");
+            const btn = document.getElementById("toc-toggle-btn");
+            if (list.classList.contains("hidden")) {
+                list.classList.remove("hidden");
+                btn.textContent = "hide";
+            } else {
+                list.classList.add("hidden");
+                btn.textContent = "show";
+            }
+        }
+
+        function toggleSidebarGroup(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle("hidden");
+        }
+
+        document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+            const sidebar = document.getElementById("wiki-sidebar");
+            sidebar.classList.toggle("hidden");
+            sidebar.classList.toggle("fixed");
+            sidebar.classList.toggle("z-40");
+            sidebar.classList.toggle("inset-y-0");
+            sidebar.classList.toggle("left-0");
+            sidebar.classList.toggle("shadow-xl");
+        });
+
+        function showNotice(msg) {
+            const bar = document.getElementById("wiki-notice-bar");
+            document.getElementById("wiki-notice-text").textContent = msg;
+            bar.classList.remove("hidden");
+        }
+
+        function hideNotice() {
+            document.getElementById("wiki-notice-bar").classList.add("hidden");
+        }
+
+        function scrollToId(id) {
+            switchTab("read");
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function jumpRandomSection() {
+            const sections = [
+                "Role_and_function_under_Ingsoc",
+                "Organization_within_the_Ministry_of_Truth",
+                "Aesthetic_style_and_iconography",
+                "Notable_campaigns_and_works",
+                "Censorship_and_unpersoning_of_artists"
+            ];
+            const pick = sections[Math.floor(Math.random() * sections.length)];
+            scrollToId(pick);
+        }
+
+        function toggleNewspeakGloss() {
+            const sub = document.getElementById("newspeak-subtitle");
+            sub.classList.toggle("hidden");
+            if (!sub.classList.contains("hidden")) {
+                showNotice("Newspeak 11th Edition gloss enabled. Doubleplusgood.");
+            }
+        }
+
+        let loggedIn = false;
+        function toggleCitizenLogin() {
+            loggedIn = !loggedIn;
+            const status = document.getElementById("citizen-status");
+            const link = document.getElementById("login-link");
+            if (loggedIn) {
+                status.innerHTML = '<span class="text-[#0645ad] font-medium">Comrade_6079 (Outer Party)</span>';
+                link.textContent = "Log out";
+                showNotice("Authenticated via Telescreen Biometric ID #6079. Big Brother is watching you.");
+            } else {
+                status.textContent = "Not logged in";
+                link.textContent = "Log in";
+                showNotice("Session terminated.");
+            }
+        }
+
+        function copyCitation() {
+            const citationText = 'Wikipedia contributors. "Official Artist of Oceania." Wikipedia, The Free Encyclopedia. 4 Apr. 1984.';
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(citationText).then(() => {
+                    showNotice("Citation copied to clipboard: " + citationText);
+                });
+            } else {
+                const tempInput = document.createElement("textarea");
+                tempInput.value = citationText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showNotice("Citation copied to clipboard: " + citationText);
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
